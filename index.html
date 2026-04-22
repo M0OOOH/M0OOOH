@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة إدارة المهام الإبداعية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="bg-particles" aria-hidden="true"></canvas>
+
+    <header class="hero">
+      <div class="hero__content">
+        <h1>مهامي ✨</h1>
+        <p>
+          نظّم يومك بأسلوب بصري ممتع: أنشئ المهام، اسحبها بين المراحل، وحدد
+          الأولويات بسهولة.
+        </p>
+        <div class="hero__stats" id="stats"></div>
+      </div>
+
+      <form id="task-form" class="task-form" autocomplete="off">
+        <h2>إضافة مهمة جديدة</h2>
+        <label>
+          عنوان المهمة
+          <input type="text" id="task-title" placeholder="مثال: تجهيز عرض الفريق" required />
+        </label>
+        <label>
+          الوصف المختصر
+          <textarea id="task-desc" rows="2" placeholder="اكتب تفاصيل سريعة..."></textarea>
+        </label>
+        <div class="inline-fields">
+          <label>
+            الأولوية
+            <select id="task-priority">
+              <option value="high">عالية</option>
+              <option value="medium" selected>متوسطة</option>
+              <option value="low">منخفضة</option>
+            </select>
+          </label>
+          <label>
+            تاريخ التسليم
+            <input type="date" id="task-date" />
+          </label>
+        </div>
+        <button type="submit">أضف المهمة</button>
+      </form>
+    </header>
+
+    <main class="board" id="board">
+      <section class="column" data-column="todo">
+        <h3>📝 للبدء</h3>
+        <div class="task-list" id="todo"></div>
+      </section>
+
+      <section class="column" data-column="doing">
+        <h3>🚀 قيد التنفيذ</h3>
+        <div class="task-list" id="doing"></div>
+      </section>
+
+      <section class="column" data-column="done">
+        <h3>✅ مكتملة</h3>
+        <div class="task-list" id="done"></div>
+      </section>
+    </main>
+
+    <template id="task-template">
+      <article class="task" draggable="true">
+        <div class="task__head">
+          <h4></h4>
+          <span class="priority"></span>
+        </div>
+        <p class="desc"></p>
+        <footer class="task__foot">
+          <time></time>
+          <button class="delete-btn" aria-label="حذف المهمة">✖</button>
+        </footer>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
